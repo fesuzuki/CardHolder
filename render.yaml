@@ -1,10 +1,16 @@
-services:
-  - type: web
-    name: cardManager
-    runtime: node
-    plan: free
-    buildCommand: yarn install --frozen-lockfile
-    startCommand: node app.js
-    envVars:
-      - key: NODE_ENV
-        value: production
+# Exported from Render on 2026-05-24T19:38:34Z
+version: "1"
+projects:
+- name: My project
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: CardHolder
+      runtime: node
+      repo: https://github.com/fesuzuki/CardHolder
+      plan: free
+      region: virginia
+      buildCommand: yarn
+      startCommand: yarn start
+      autoDeployTrigger: commit
