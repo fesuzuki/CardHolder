@@ -11,16 +11,17 @@ app.use(express.json());
 app.get("/cards", (req, res) =>{ res.json(cards)});
 
 app.post("/cards", (req, res) => {
-  const { id, nomeTitular, finalNumero, bandeira, validade, limite, template,bloqueado } = req.body;
-  cards.push({ id, nomeTitular, finalNumero, bandeira, validade, limite, template, bloqueado });
+  const {idUsuario, id, nomeTitular, finalNumero, bandeira, validade, limite, template,bloqueado } = req.body;
+  cards.push({idUsuario, id, nomeTitular, finalNumero, bandeira, validade, limite, template, bloqueado });
   res.json({ message: "Card added successfully" });
 });
 
 
 app.post("/cards/:id/block", (req, res) => {
   const { id } = req.params;
+  const {idUsuario} = req.body;
   cards = cards.map((card) => {
-    if (card.id == id) {
+    if (card.idUsuario = idUsuario && card.id == id) {
       card.bloqueado = true;
     }
     return card;
@@ -30,8 +31,9 @@ app.post("/cards/:id/block", (req, res) => {
 
 app.post("/cards/:id/unblock", (req, res) => {
   const { id } = req.params;
+  const {idUsuario} = req.body;
   cards = cards.map((card) => {
-    if (card.id == id) {
+    if (card.idUsuario = idUsuario && card.id == id ) {
       card.bloqueado = false;
     }
     return card;
