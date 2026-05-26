@@ -17,9 +17,8 @@ app.post("/cards", (req, res) => {
 });
 
 
-app.post("/cards/:id/block", (req, res) => {
-  const { id } = req.params;
-  const {idUsuario} = req.body;
+app.post("/cards/block", (req, res) => {
+  const { id ,idUsuario} = req.body;
   cards = cards.map((card) => {
     if (card.idUsuario = idUsuario && card.id == id) {
       card.bloqueado = true;
@@ -29,9 +28,8 @@ app.post("/cards/:id/block", (req, res) => {
   res.json({ message: "Card blocked successfully" });
 });
 
-app.post("/cards/:id/unblock", (req, res) => {
-  const { id } = req.params;
-  const {idUsuario} = req.body;
+app.post("/cards/unblock", (req, res) => {
+  const { id ,idUsuario} = req.body;
   cards = cards.map((card) => {
     if (card.idUsuario = idUsuario && card.id == id ) {
       card.bloqueado = false;
