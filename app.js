@@ -21,10 +21,19 @@ const connectToDatabase = async () => {
 
 connectToDatabase();
 
-app.get("/cards/:idUsuario?", async (req, res) => {
+app.get("/cards", async (req, res) => {
   try {
-    const filter = req.params.idUsuario ? { idUsuario: req.params.idUsuario } : {};
-    const cards = await Card.find(filter);
+    const cards = await Card.find();
+    res.json(cards);
+  } catch (error) {
+    console.error("Error fetching cards:", error);
+    res.status(500).json({ message: "Error fetching cards" });
+  }
+});
+
+app.get("/cards/:idUsuario", async (req, res) => {
+  try {
+    const cards = await Card.find({ idUsuario: req.params.idUsuario });
     res.json(cards);
   } catch (error) {
     console.error("Error fetching cards:", error);
